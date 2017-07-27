@@ -5,9 +5,12 @@ Terms
 
 The terms introduced with this component reflect its independence of the underlining relations:
 
-* **Grid item** - The matter in question which can be any `managed table <https://docs.typo3.org/typo3cms/InsideTypo3Reference/CoreArchitecture/Database/DatabaseStructure/>`_.
-* **Grid container** - Any managed table which holds the grid items and thus define their boundaries.
-* **Grid template** - Divides the grid container’s space into grid areas, into which the grid items can be placed.
+Grid item
+  The matter in question which can be any `managed table <https://docs.typo3.org/typo3cms/InsideTypo3Reference/CoreArchitecture/Database/DatabaseStructure/>`_.
+Grid container
+  Any managed table which holds the grid items and thus define their boundaries.
+Grid template
+  Divides the grid container’s space into grid areas, into which the grid items can be placed.
 
 |
 
@@ -16,6 +19,102 @@ The terms introduced with this component reflect its independence of the underli
 |
 
 In case of the page module the grid container is a page and its grid items are the content elements of this page. The grid template however is the backend layout whereby the grid areas are the page columns.
+
+Usage
+=====
+
+The following snippets show how to use the component for your own managed tables.
+
+First you have to configure your tables using the TCA:
+
+.. highlight:: php
+
+::
+
+  // define the relation between the container `tx_my_domain_model_container` and its items `tx_my_domain_model_item`
+  $TCA ['tx_my_domain_model_container'] = [
+    // ... ,
+    'columns' => [
+      // ... ,
+      'items' => [
+        // ... ,
+        'config' => [
+          'type' => 'inline' ,
+          'foreign_table' => 'tx_my_domain_model_item',
+          'foreign_field' => 'pid',
+          'grid_area_field' => 'area'
+        ]
+      ]
+    ]
+  ];
+
+Define your grid template using PageTsConfig:
+
+.. highlight:: TypoScript
+
+::
+
+  tx_grid.tx_my_domain_model_container.items.template {
+
+    rows = 2
+    columns = 2
+
+    areas {
+
+      1 {
+        title = Header  
+        row .start = 1
+        column {
+          start = 1
+          span = 2
+        }
+      }
+
+      2 {
+        title = Content
+        row.start = 2
+        column.start = 1
+      }
+
+      3 {
+        title = Aside      
+        row.start = 2
+        column.start = 2
+      }
+    }
+  }
+
+Integrate the view into your controller:
+
+.. highlight:: php
+
+::
+
+  // render the form data for an container `tx_my_domain_model_container` with the uid `1`
+  $groups = $GLOBALS['TYPO3_CONF_VARS']['SYS']['formEngine'];
+  $data = [
+    'command' => 'edit',
+    'tableName' => 'tx_my_domain_model_container',
+    'vanillaUid' => 1,
+    'customData' => [
+      'tx_grid' => [
+        'columnToProcess' => 'items',
+        'containerProviderList' => $groups ['layoutContainerGroup'],
+        'itemProviderList' => $groups['contentElementGroup']
+      ]
+    ]
+  ];
+  $group = GeneralUtility::makeInstance(GridContainerGroup::class) ;
+  $data = $group−>compile($data);
+
+  // render the form data for the language with the uid `1`
+  $factory = GeneralUtility::makeInstance(NodeFactory::class);
+  $layoutView = $factory−>create([
+      'renderType' = > 'layoutContainer',
+      'renderData' = > [
+        'languageUid' = > 1
+      ]
+  ] + $data)−>render();
 
 Status
 ======
