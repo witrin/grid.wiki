@@ -9,6 +9,12 @@ The terms introduced with this component reflect its independence of the underli
 * **Grid container** - Any managed relation which holds the grid items and thus define their boundaries.
 * **Grid template** - Divides the grid container’s space into grid areas, into which the grid items can be placed.
 
+|
+
+.. image:: https://cdn.rawgit.com/wiki/witrin/grid/domain-model.svg
+
+|
+
 In case of the page module the grid container is a page and its grid items are the content elements of this page. The grid template however is the backend layout whereby the grid areas are the page columns.
 
 Status
