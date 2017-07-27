@@ -23,16 +23,13 @@ In case of the page module the grid container is a page and its grid items are t
 Usage
 =====
 
-The following snippets show how to use the component for your own managed tables.
-
-First you have to configure your tables using the TCA:
+Configure the tables for the grid container (``tx_my_domain_model_container``) and its items (``tx_my_domain_model_item``) using the TCA:
 
 .. highlight:: php
 
 ::
 
-  // define the relation between the container `tx_my_domain_model_container` and its items `tx_my_domain_model_item`
-  $TCA ['tx_my_domain_model_container'] = [
+  $TCA['tx_my_domain_model_container'] = [
     // ... ,
     'columns' => [
       // ... ,
@@ -48,7 +45,7 @@ First you have to configure your tables using the TCA:
     ]
   ];
 
-Define your grid template using PageTsConfig:
+Define a grid template with three grid areas ``Header``, ``Content`` and ``Aside`` using PageTsConfig:
 
 .. highlight:: TypoScript
 
@@ -84,13 +81,12 @@ Define your grid template using PageTsConfig:
     }
   }
 
-Integrate the view into your controller:
+Integrate the view into a controller to render the container record ``1``:
 
 .. highlight:: php
 
 ::
 
-  // render the form data for an container `tx_my_domain_model_container` with the uid `1`
   $groups = $GLOBALS['TYPO3_CONF_VARS']['SYS']['formEngine'];
   $data = [
     'command' => 'edit',
