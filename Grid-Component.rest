@@ -1,7 +1,3 @@
-==============
-Grid Component
-==============
-
 Generic and reusable component refactoring the page module using the `FormEngine <https://docs.typo3.org/typo3cms/CoreApiReference/ApiOverview/FormEngine/>`_ and `Fluid <https://github.com/TYPO3/Fluid>`_.
 
 Terms
