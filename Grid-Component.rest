@@ -110,9 +110,9 @@ Integrate the view into your controller:
   // render the form data for the language with the uid `1`
   $factory = GeneralUtility::makeInstance(NodeFactory::class);
   $layoutView = $factory−>create([
-      'renderType' = > 'layoutContainer',
-      'renderData' = > [
-        'languageUid' = > 1
+      'renderType' => 'layoutContainer',
+      'renderData' => [
+        'languageUid' => 1
       ]
   ] + $data)−>render();
 
