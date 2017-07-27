@@ -5,8 +5,8 @@ Terms
 
 The terms introduced with this component reflect its independence of the underlining relations:
 
-* **Grid item** - The matter in question which can be any `managed relation <https://docs.typo3.org/typo3cms/InsideTypo3Reference/CoreArchitecture/Database/DatabaseStructure/>`_.
-* **Grid container** - Any managed relation which holds the grid items and thus define their boundaries.
+* **Grid item** - The matter in question which can be any `managed table <https://docs.typo3.org/typo3cms/InsideTypo3Reference/CoreArchitecture/Database/DatabaseStructure/>`_.
+* **Grid container** - Any managed table which holds the grid items and thus define their boundaries.
 * **Grid template** - Divides the grid container’s space into grid areas, into which the grid items can be placed.
 
 |
