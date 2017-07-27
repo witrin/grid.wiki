@@ -81,7 +81,7 @@ Define a grid template with three grid areas ``Header``, ``Content`` and ``Aside
     }
   }
 
-Integrate the view into a controller to render the container record ``1``:
+Integrate the view into a controller to render the container record ``1`` in language ``2``:
 
 .. highlight:: php
 
@@ -103,12 +103,11 @@ Integrate the view into a controller to render the container record ``1``:
   $group = GeneralUtility::makeInstance(GridContainerGroup::class) ;
   $data = $group−>compile($data);
 
-  // render the form data for the language with the uid `1`
   $factory = GeneralUtility::makeInstance(NodeFactory::class);
   $layoutView = $factory−>create([
       'renderType' => 'layoutContainer',
       'renderData' => [
-        'languageUid' => 1
+        'languageUid' => 2
       ]
   ] + $data)−>render();
 
