@@ -110,37 +110,3 @@ Integrate the view into a controller to render the container record ``1`` in lan
         'languageUid' => 2
       ]
   ] + $data)−>render();
-
-Status
-======
-
-This section reflects the status and planned work in progress. It is a live document and will be updated as work progresses, features are added, changed or removed, and as work on feature progresses.
-
-.. list-table::
-   :widths: 8 2 2
-   :header-rows: 1
-
-   * - Epic
-     - Implementation
-     - Tests
-   * - `Render a grid template <features/render-a-grid-template>`_
-     - partially
-     - missing
-   * - `Render grid template overlays <features/render-grid-template-overlays>`_
-     - partially
-     - missing
-   * - `Render a grid item <features/render-a-grid>`_
-     - partially
-     - missing
-   * - `Filter grid items <feature/filter-grid-items>`_
-     - missing
-     - missing
-   * - `Create a grid item <feature/create-a-grid-item>`_
-     - partially
-     - missing
-   * - `Translate a grid area <feature/create-a-grid-area>`_
-     - partially
-     - missing
-   * - `Paste grid items <feature/paste-grid-items>`_
-     - missing
-     - missing
